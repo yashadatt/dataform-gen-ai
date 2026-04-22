@@ -1,0 +1,18 @@
+config {
+  type: "incremental",
+  schema: "dds",
+  name: "abc_incremental",
+  uniqueKey: ["id"]
+}
+
+-- Incremental model sourcing from the staging table referenced as "ABC"
+-- Includes age and event_date columns. Adjust casts and column names to match the upstream schema as needed.
+
+select
+  id,
+  col1,
+  col2,
+  cast(age as integer)        as age,
+  cast(event_date as date)   as event_date,
+  updated_at
+from ${ref("ABC")};
